@@ -54,6 +54,7 @@ export async function buildApp() {
         { name: "Categories", description: "Kategoriler" },
         { name: "Scores", description: "Skorlar ve liderlik" },
         { name: "Ads", description: "Herkese açık reklam yerleşimleri" },
+        { name: "Site", description: "SEO kayıtları ve site ayarları" },
         { name: "Auth", description: "Admin oturumu" },
         { name: "Admin", description: "Yönetim uçları" },
       ],

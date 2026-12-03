@@ -13,7 +13,7 @@
 
 OyunKöşe API; oyun kataloğu, skorlar, liderlik tabloları, SEO kayıtları, reklam yerleşimleri, trafik istatistikleri ve yönetim paneli uçlarını tek bir REST servisinde toplar.
 
-Web uygulaması ayrı depodadır: [`oyunkose-web`](https://github.com/omerocakk53/oyunkose-web).
+Web uygulaması ayrı depodadır: [`oyunkose-web`](https://github.com/omerocakk53/oyunkose-web). Web, katalog uçlarını 60 saniyelik revalidation ile tüketir; API kapalıysa yerel katalog verisine düşer.
 
 ## Swagger
 
@@ -142,6 +142,8 @@ Tüm uçlar `/api/v1` önekiyle çalışır.
 | `POST` | `/games/:slug/play` | Oynanma sayacını artır |
 | `GET` | `/categories` | Kategorileri listele |
 | `GET` | `/ads` | Etkin reklam yerleşimlerini getir |
+| `GET` | `/seo` | Sayfa meta kayıtları ve yönlendirmeler |
+| `GET` | `/settings` | Herkese açık site ayarları |
 | `POST` | `/scores` | Skor gönder |
 | `GET` | `/leaderboard` | Liderlik tablosu |
 
