@@ -60,7 +60,7 @@ flowchart LR
   A[Yönetim paneli] -->|JWT| API
   API --> R[Rotas]
   R --> S[Servis / Prisma]
-  S --> DB[(SQLite dev\nPostgreSQL prod)]
+  S --> DB[(SQLite dev<br/>PostgreSQL prod)]
   R --> L[Denetim kaydı]
   API --> D[Swagger /docs]
 ```
