@@ -266,6 +266,150 @@ const games = [
     published: true,
     categorySlugs: ["zeka", "hiz"],
   },
+  {
+    slug: "blok-dusurme",
+    title: "Blok Düşürme",
+    tagline: "Blokları döndür, satırları tamamla",
+    description:
+      "Farklı şekillerdeki blokları düşürerek yatay satırları tamamla. Her temizlenen satır skoru artırır ve düşme hızı yükselir.",
+    howToPlay:
+      "Ok tuşlarıyla veya ekrandaki düğmelerle blokları sağa sola kaydır, yukarı tuşuyla döndür. Satırı tamamladığında satır temizlenir.",
+    tips:
+      "Tahta yükselmeden düz bir zemin bırak. Uzun parçayı dikey kullanmak için boşluk planla; tek karelik boşlukları erken kapat.",
+    embedPath: "/games/blok-dusurme/index.html",
+    icon: "Blocks",
+    difficulty: "orta",
+    orientation: "portrait",
+    featured: true,
+    published: true,
+    categorySlugs: ["arcade", "klasik"],
+  },
+  {
+    slug: "mini-platform",
+    title: "Mini Platform",
+    tagline: "Altınları topla, canavarları temizle",
+    description:
+      "Küçük bir platform bölümünde altınları topla ve canavarların üstüne atla. Üç canın var; tüm hedefleri temizlersen bölüm biter.",
+    howToPlay:
+      "Sol ve sağ tuşlarıyla hareket et, boşluk tuşuyla zıpla. Canavarların üstüne inerek onları etkisiz hale getir, altınları topla.",
+    tips:
+      "Zıplarken yönünü havada değiştirebilirsin. Canavara yandan değil, üstten inmeye dikkat et; zamanı verimli kullan.",
+    embedPath: "/games/mini-platform/index.html",
+    icon: "Footprints",
+    difficulty: "kolay",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "klasik"],
+  },
+  {
+    slug: "satranc",
+    title: "Satranç",
+    tagline: "Beyaz taşlarla bilgisayara karşı oyna",
+    description:
+      "Klasik satranç kurallarıyla bilgisayara karşı oyna. Taşları sürükle veya hamle listesini kullan; şah mat yaparsan 1000 puan kazanırsın.",
+    howToPlay:
+      "Beyaz taşlar sende. Bir taşı sürükleyip geçerli kareye bırak veya sağdaki hamle listesinden seç. Rakip bilgisayar siyah taşları oynar.",
+    tips:
+      "Merkezi kontrol et ve şahını erken koru. Taş değişimlerinde maddi dengeyi koru; mat arayışı için ağır taşları koordine et.",
+    embedPath: "/games/satranc/index.html",
+    icon: "Crown",
+    difficulty: "zor",
+    orientation: "portrait",
+    featured: true,
+    published: true,
+    categorySlugs: ["strateji", "zeka"],
+  },
+  {
+    slug: "dortlu",
+    title: "Dörtlü",
+    tagline: "Dört taşı yatay, dikey veya çapraz birleştir",
+    description:
+      "Yedi sütunlu tahtaya sırayla taş bırak. Yatay, dikey veya çapraz dört taşı ilk birleştiren oyunu kazanır.",
+    howToPlay:
+      "Bir sütuna tıkla veya 1-7 tuşlarıyla taş bırak. Bilgisayara karşı ya da aynı cihazda iki oyuncu olarak oynayabilirsin.",
+    tips:
+      "Rakibin üçlü kurmasını engelle. Alt sıraları kontrol etmek, çapraz tehditler için alan açar.",
+    embedPath: "/games/dortlu/index.html",
+    icon: "CircleDot",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["klasik", "strateji"],
+  },
+  {
+    slug: "gok-tasi",
+    title: "Gök Taşı",
+    tagline: "Gemini sürükle, gök taşlarını parçala",
+    description:
+      "Alt savunma hattını gök taşlarından koru. Gemini sağa sola sürükle; ateş otomatik, dalgalar hızlanarak gelir.",
+    howToPlay:
+      "Gemini fareyle, parmağınla veya ok tuşlarıyla hareket ettir. Ateş otomatik. Gök taşı alt hattı geçerse can kaybedersin.",
+    tips:
+      "Aynı hizadaki taşları vurmak için sabit kal. Can kaybetmemek için ekranın altında değil, biraz yukarıda konumlan.",
+    embedPath: "/games/gok-tasi/index.html",
+    icon: "Orbit",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: true,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "kule",
+    title: "Kule",
+    tagline: "Kayan bloğu tam üstüne bırak",
+    description:
+      "Kayan bloğu alttaki kulenin üstüne bırak. Taşan kısım kesilir; blok tam oturursa bonus kazanır, boşluğa düşerse oyun biter.",
+    howToPlay:
+      "Boşluk tuşuna bas, ekrana dokun veya tıkla. Blok kulenin üstüne denk geldiğinde bırakılır ve kule yükselir.",
+    tips:
+      "Blok hızlandıkça merkeze odaklan. Mükemmel oturma bonusu için kesilen kenarları değil, bloğun merkezini takip et.",
+    embedPath: "/games/kule/index.html",
+    icon: "TowerControl",
+    difficulty: "orta",
+    orientation: "portrait",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "zip",
+    title: "Zıp",
+    tagline: "Küpü zıplat, sütunların arasından geç",
+    description:
+      "Küpü zıplatarak sütunların arasından geçir. Boşluğa düşmeden ilerle; her geçişte tempo biraz daha artar.",
+    howToPlay:
+      "Boşluk tuşuna bas, ekrana dokun veya tıkla. Küp zıplar. Sütunlara çarpmadan boşluklardan geçmeye çalış.",
+    tips:
+      "Zıplama anını boşluğun ortasına denk getir. Kısa ve sabit ritim, panik zıplamalarından daha güvenlidir.",
+    embedPath: "/games/zip/index.html",
+    icon: "ArrowUpFromLine",
+    difficulty: "orta",
+    orientation: "portrait",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "meyve-sepeti",
+    title: "Meyve Sepeti",
+    tagline: "Meyveleri topla, bombalardan kaç",
+    description:
+      "Sepeti sağa sola sürükle, düşen meyveleri topla. Bombalar can götürür; üç canın var.",
+    howToPlay:
+      "Sepeti fareyle, parmağınla veya ok tuşlarıyla hareket ettir. Meyveler +10 puan, bombalar bir can götürür.",
+    tips:
+      "Sepeti ekranın altında tut ve geniş hareketlerden kaçın. Bombaların gölgesine bakarak yönünü erken belirle.",
+    embedPath: "/games/meyve-sepeti/index.html",
+    icon: "Apple",
+    difficulty: "kolay",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
 ];
 
 async function main() {
