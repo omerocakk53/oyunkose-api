@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  role         String     @default("EDITOR")
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Category {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  name        String
+  description String?
+  icon        String?
+  order       Int            @default(0)
+  createdAt   DateTime       @default(now())
+  games       GameCategory[]
+}
+
+model Game {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  title       String
+  tagline     String?
+  description String
+  howToPlay   String
+  tips        String?
+  embedPath   String
+  icon        String?
+  difficulty  String          @default("kolay")
+  orientation String          @default("landscape")
+  featured    Boolean         @default(false)
+  published   Boolean         @default(true)
+  plays       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  categories  GameCategory[]
+  scores      Score[]
+  dailyStats  GameDailyStat[]
+}
+
+model GameCategory {
+  gameId     String
+  categoryId String
+  game       Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  category   Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, categoryId])
+  @@index([categoryId])
+}
+
+model Score {
+  id         String   @id @default(cuid())
+  gameId     String
+  value      Int
+  playerName String?
+  sessionId  String?
+  country    String?
+  meta       String?
+  createdAt  DateTime @default(now())
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, value])
+  @@index([createdAt])
+}
+
+model PageSeo {
+  id          String   @id @default(cuid())
+  path        String   @unique
+  title       String
+  description String
+  ogImage     String?
+  noindex     Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model Redirect {
+  id         String   @id @default(cuid())
+  from       String   @unique
+  to         String
+  statusCode Int      @default(301)
+  createdAt  DateTime @default(now())
+}
+
+model AdPlacement {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  label     String
+  provider  String   @default("ADSENSE")
+  slotId    String?
+  format    String   @default("display")
+  enabled   Boolean  @default(false)
+  notes     String?
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model DailyStat {
+  date           String   @id
+  pageviews      Int      @default(0)
+  users          Int      @default(0)
+  sessions       Int      @default(0)
+  adImpressions  Int      @default(0)
+  adClicks       Int      @default(0)
+  revenue        Float    @default(0)
+  createdAt      DateTime @default(now())
+}
+
+model GameDailyStat {
+  id          String   @id @default(cuid())
+  date        String
+  gameId      String
+  plays       Int      @default(0)
+  avgDuration Int      @default(0)
+  game        Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([date, gameId])
+  @@index([date])
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  actorId   String?
+  actor     AdminUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  meta      String?
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+}
