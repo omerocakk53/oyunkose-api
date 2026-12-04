@@ -410,24 +410,6 @@ const games = [
     published: true,
     categorySlugs: ["arcade", "hiz"],
   },
-  {
-    slug: "zombi-surusu",
-    title: "Zombi Sürüşü",
-    tagline: "Aracını güçlendir, zombi sürüsünü ez, tahliyeye ulaş",
-    description:
-      "Yakıtın bitmeden zombi dolu yollardan geç. Kasada biriken parayla motoru, zırhı ve silahı yükselt; 8 bölümde tahliye noktasına ulaş. Fizik tabanlı araç kontrolü ve skor odaklı koşular.",
-    howToPlay:
-      "Gaz için sağ ok veya D, fren için sol ok veya A. Havadayken yön tuşlarıyla aracı dengede tut. Boşluk ile tavan silahını ateşle, Shift ile nitro kullan. Koşu sonunda mesafen skor olarak gönderilir.",
-    tips:
-      "Yakıtı yönet; gereksiz hızlanma tüketimi artırır. Zombi sürüsünü yüksek hızda ezmek daha fazla para getirir. Garajda önce motor ve yakıt deposunu yükseltmek ilk bölümlerde en hızlı ilerlemeyi sağlar.",
-    embedPath: "/games/zombi-surusu/index.html",
-    icon: "Truck",
-    difficulty: "orta",
-    orientation: "landscape",
-    featured: true,
-    published: true,
-    categorySlugs: ["arcade", "hiz"],
-  },
 ];
 
 async function main() {
