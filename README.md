@@ -271,11 +271,11 @@ erDiagram
 ```bash
 npm run prisma:generate   # istemciyi üret
 npm run db:push           # şemayı veritabanına uygula (dev)
-npm run seed              # katalog + demo verisi
+npm run seed              # katalog + ayarlar + demo trafik
 npm run db:studio         # Prisma Studio
 ```
 
-> `npm run seed` skor tablosunu temizleyip demo skorları yeniden oluşturur. Üretimde çalıştırmayın.
+> `npm run seed` katalog ve ayar kayıtlarını upsert eder; mevcut skorları silmez. Demo trafik istatistikleri yalnızca geliştirme ortamında eklenir. Üretimde çalıştırmayın.
 
 ## PostgreSQL'e geçiş
 
@@ -313,7 +313,7 @@ Yayın öncesi kontrol listesi:
 ```text
 prisma/
   schema.prisma     → veri modeli
-  seed.ts           → katalog, demo skorlar, ayarlar
+  seed.ts           → katalog, ayarlar, demo trafik (geliştirme)
 src/
   app.ts            → Fastify kurulumu, CORS, JWT, Swagger
   server.ts         → giriş noktası

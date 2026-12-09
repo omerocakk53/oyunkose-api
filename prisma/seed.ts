@@ -49,7 +49,26 @@ const categories = [
   },
 ];
 
-const games: Array<Record<string, any>> = [];
+const games: Array<Record<string, any>> = [
+  {
+    slug: "makasci",
+    title: "Makasçı",
+    tagline: "Ray makasını çevir, hızlanan treni kurtar",
+    description:
+      "Retro bir gece hattında hızlanan treni yönet. Önüne çıkan enkazdan kaçmak için makasları zamanında çevir, kömür ve altın topla, son saniye manevralarıyla kombo yap.",
+    howToPlay:
+      "Sol ve sağ ok tuşları veya A / D ile treni komşu raya geçir. Dokunmatikte ekranın soluna ya da sağına dokun. Engellere çarpmadan ilerle; kömür +10, altın +50 puan verir.",
+    tips:
+      "Altın ve kömür genelde güvenli raydadır; onları takip et. Engelin hemen önünde yaptığın manevra 'Makas' bonusu kazandırır. Kombo süresi dolmadan yeni bir toplama yap.",
+    embedPath: "/games/makasci/index.html",
+    icon: "Route",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: true,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+];
 
 async function main() {
   const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@oyunkose.local").toLowerCase();
@@ -82,11 +101,6 @@ async function main() {
     categoryBySlug.set(row.slug, row.id);
   }
 
-  // Katalog temizliği: web'den çekilen/eski oyun kayıtlarını kaldır.
-  await prisma.score.deleteMany({});
-  await prisma.gameDailyStat.deleteMany({});
-  await prisma.game.deleteMany({});
-
   for (const game of games) {
     const { categorySlugs, ...fields } = game;
     const categoryIds = categorySlugs
@@ -113,25 +127,6 @@ async function main() {
         },
       },
     });
-  }
-
-  const playerNames = ["Deniz", "Ece", "Mert", "Ada", "Kaan", "Zeynep", "Ege", "Selin"];
-  const seededGames = await prisma.game.findMany({ select: { id: true, slug: true } });
-
-  await prisma.score.deleteMany({
-    where: { sessionId: { startsWith: "seed-" } },
-  });
-
-  for (const game of seededGames) {
-    const rows = playerNames.map((playerName, index) => ({
-      gameId: game.id,
-      value: 40 + ((index * 37 + game.slug.length * 13) % 460),
-      playerName,
-      sessionId: `seed-${game.slug}-${index}`,
-      country: ["TR", "DE", "NL", "US"][index % 4],
-      createdAt: new Date(Date.now() - index * 36 * 60 * 60 * 1000),
-    }));
-    await prisma.score.createMany({ data: rows });
   }
 
   const seoPages = [
@@ -245,36 +240,39 @@ async function main() {
     });
   }
 
-  const today = new Date();
-  for (let i = 29; i >= 0; i -= 1) {
-    const date = new Date(today);
-    date.setDate(today.getDate() - i);
-    const key = date.toISOString().slice(0, 10);
-    const base = 320 + (29 - i) * 18;
-    const wave = Math.round(Math.sin((29 - i) / 3) * 90);
-    const pageviews = base + wave + ((29 - i) * 7) % 60;
-    const users = Math.round(pageviews * 0.62);
-    const sessions = Math.round(pageviews * 0.74);
-    await prisma.dailyStat.upsert({
-      where: { date: key },
-      update: {
-        pageviews,
-        users,
-        sessions,
-        adImpressions: Math.round(pageviews * 1.4),
-        adClicks: Math.round(pageviews * 0.018),
-        revenue: Number((pageviews * 0.0042).toFixed(2)),
-      },
-      create: {
-        date: key,
-        pageviews,
-        users,
-        sessions,
-        adImpressions: Math.round(pageviews * 1.4),
-        adClicks: Math.round(pageviews * 0.018),
-        revenue: Number((pageviews * 0.0042).toFixed(2)),
-      },
-    });
+  // Demo trafik verisi yalnızca geliştirmede eklenir; üretimde gerçek veriler korunur.
+  if (process.env.NODE_ENV !== "production") {
+    const today = new Date();
+    for (let i = 29; i >= 0; i -= 1) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - i);
+      const key = date.toISOString().slice(0, 10);
+      const base = 320 + (29 - i) * 18;
+      const wave = Math.round(Math.sin((29 - i) / 3) * 90);
+      const pageviews = base + wave + ((29 - i) * 7) % 60;
+      const users = Math.round(pageviews * 0.62);
+      const sessions = Math.round(pageviews * 0.74);
+      await prisma.dailyStat.upsert({
+        where: { date: key },
+        update: {
+          pageviews,
+          users,
+          sessions,
+          adImpressions: Math.round(pageviews * 1.4),
+          adClicks: Math.round(pageviews * 0.018),
+          revenue: Number((pageviews * 0.0042).toFixed(2)),
+        },
+        create: {
+          date: key,
+          pageviews,
+          users,
+          sessions,
+          adImpressions: Math.round(pageviews * 1.4),
+          adClicks: Math.round(pageviews * 0.018),
+          revenue: Number((pageviews * 0.0042).toFixed(2)),
+        },
+      });
+    }
   }
 
   console.log(`Seed tamam: ${games.length} oyun, ${categories.length} kategori, ${seoPages.length} SEO sayfası.`);
