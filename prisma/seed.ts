@@ -71,7 +71,7 @@ const games: Array<Record<string, any>> = [
   {
     slug: "derin-maden",
     title: "Derin Maden",
-    tagline: "Feneri yak, cevher damarlarını kaz, ana damara ulaş",
+    tagline: "Aşağı kaz, fenerini koru ve 144 metre derindeki ana damarı kır",
     description:
       "Fenerinin ışığında cevher damarlarını kaz, 144 metre derindeki ana damarı bul. Aynı madeni art arda topladığında damar zinciri büyür; yağ bidonları ve sandıklarla yükseltmeleri aç. Fener sönerse maden karanlığa gömülür.",
     howToPlay:
