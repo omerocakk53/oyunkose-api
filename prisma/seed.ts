@@ -68,6 +68,96 @@ const games: Array<Record<string, any>> = [
     published: true,
     categorySlugs: ["arcade", "hiz"],
   },
+  {
+    slug: "kup-birlestir",
+    title: "Küp Birleştir",
+    tagline: "Aynı sayılı küpleri buluştur, tahtayı büyüt",
+    description:
+      "4x4 tahtada 2'lik küplerle başla. Aynı sayıları birleştirerek 4, 8, 16… ve 2048'e ulaş. Her hamlede yeni küp gelir; tahta dolmadan en yüksek sayıyı kur.",
+    howToPlay:
+      "Ok tuşları veya W A S D ile tahtayı kaydır; dokunmatikte tahtayı parmağınla sürükle. Aynı sayılı iki küp birleşir ve puan kazandırır. Her hamleden sonra rastgele bir 2 veya 4 küpü belirir.",
+    tips:
+      "Köşeleri boş tut ve büyük küpü tek yönde biriktir. Hamle yapmadan önce kaydırmanın tüm satırı nasıl etkileyeceğini düşün. 2048'i kurmak ekstra puan getirir.",
+    embedPath: "/games/kup-birlestir/index.html",
+    icon: "Blocks",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["zeka", "bulmaca"],
+  },
+  {
+    slug: "tugla-kir",
+    title: "Tuğla Kır",
+    tagline: "Raket sende, tuğlalar neon. Duvara çarptır, hattı temizle",
+    description:
+      "Neon bir duvara dizilmiş tuğlaları top ve raketle kır. Canlarını koru, güç kapsüllerini yakala, kombo yaparak yüksek skora ulaş. Her temizlenen bölüm hızı artırır.",
+    howToPlay:
+      "Fare veya parmakla raketi kaydır; ok tuşları ya da A / D de çalışır. Topa raketle vur, tuğlaları kır. Top düşerse bir can gider; 3 canın var. Bölümü temizleyince bir sonraki seviyeye geçersin.",
+    tips:
+      "Topu raketin kenarıyla değil ortasıyla karşıla; açıyı kontrol et. Güç kapsülleri geniş raket veya üç top verir. Tuğlaları seri kırınca kombo çarpanı artar.",
+    embedPath: "/games/tugla-kir/index.html",
+    icon: "Layers",
+    difficulty: "kolay",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "devre-yilan",
+    title: "Devre Yılanı",
+    tagline: "Devre kartında çip topla; duvara ve kendine çarpma",
+    description:
+      "Devre kartındaki yılanı büyüt, çipleri topla ve kendi izinden uzak dur. Altın çipler daha çok puan verir; hızlı toplamalar kombo yapar. Her 5 çipte hız artar.",
+    howToPlay:
+      "Ok tuşları veya W A S D ile yılanın yönünü değiştir; dokunmatikte ekranı kaydır. Çipleri topla, duvarlara ve kendi gövdene çarpmadan ilerle. Altın çip +50, normal çip +10 puan verir.",
+    tips:
+      "Kuyruğunu takip ederek güvenli bir döngü kur. Kombo süresi dolmadan yeni çip topla. Hız her 5 çipte arttığı için erken oyunda alanı geniş kullan.",
+    embedPath: "/games/devre-yilan/index.html",
+    icon: "Orbit",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "kule-yig",
+    title: "Kule Yığ",
+    tagline: "Hareket eden blokları tam üst üste bırak, gökyüzüne yüksel",
+    description:
+      "Şehir siluetinin önünde hareket eden blokları tam üst üste bırakarak kuleyi büyüt. Her isabetli bırakış kat ekler; mükemmel hizalama kombo ve ekstra puan kazandırır. Kaçırırsan kule devrilir.",
+    howToPlay:
+      "Blok hareket ederken boşluk tuşuna, Enter'a veya ekrana dokunarak bırak. Blok alttaki katın üzerine ne kadar iyi oturursa o kadar yüksek puan alırsın. Tam hizalama kombo başlatır.",
+    tips:
+      "Bloğun hızını izle; merkeze yaklaşırken bırak. Mükemmel bırakışlar seri hâlinde kombo çarpanını büyütür. Kamera yükseldikçe ritmi korumak için erken bırakmayı dene.",
+    embedPath: "/games/kule-yig/index.html",
+    icon: "TowerControl",
+    difficulty: "kolay",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["arcade", "hiz"],
+  },
+  {
+    slug: "mayin-tarlasi",
+    title: "Mayın Tarlası",
+    tagline: "Tarlayı tara, mayınları işaretle, güvenli kareleri aç",
+    description:
+      "9x9 tarlada 10 mayın saklı. Sayıları okuyarak mayınlı kareleri işaretle, güvenli kareleri aç ve tarlayı temizle. İlk karen her zaman güvenli; hızlı bitir, yüksek puan al.",
+    howToPlay:
+      "Güvenli kareyi açmak için dokun veya tıkla. Mayın işaretlemek için bayrak düğmesini açıp karelere dokun; masaüstünde sağ tık da bayrak koyar. Sayılar komşu karelerdeki mayın sayısını gösterir.",
+    tips:
+      "Önce sıfır komşulu kareleri açarak geniş alanlar aç. Sayıları birleştirerek mayın konumlarını daralt. Bayrakları yanlış koyarsan tarla temizlenmez; emin olmadan işaretleme.",
+    embedPath: "/games/mayin-tarlasi/index.html",
+    icon: "Bomb",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: false,
+    published: true,
+    categorySlugs: ["zeka", "klasik"],
+  },
 ];
 
 async function main() {
