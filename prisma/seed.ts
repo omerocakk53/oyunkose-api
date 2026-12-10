@@ -69,6 +69,24 @@ const games: Array<Record<string, any>> = [
     categorySlugs: ["arcade", "hiz"],
   },
   {
+    slug: "derin-maden",
+    title: "Derin Maden",
+    tagline: "Feneri yak, cevher damarlarını kaz, ana damara ulaş",
+    description:
+      "Fenerinin ışığında cevher damarlarını kaz, 144 metre derindeki ana damarı bul. Aynı madeni art arda topladığında damar zinciri büyür; yağ bidonları ve sandıklarla yükseltmeleri aç. Fener sönerse maden karanlığa gömülür.",
+    howToPlay:
+      "Ok tuşları veya W A S D ile madene doğru ilerle; dokunmatikte yön tuşlarını ya da ekranı kaydırmayı kullan. Taşa doğru basılı tutunca matkap açar. Cevherleri topla, altın ve elmaslar için derine in. Yağ bidonları feneri doldurur, sandıklar matkap ve damar bonusu verir.",
+    tips:
+      "Aynı cevheri art arda kazmak DAMAR zincirini ve puan çarpanını büyütür; farklı cevhere geçmeden önce çevreni tara. Fenerin azsa lav ve gaz ceplerinden uzak dur. Her 12 metrede derinlik çarpanı artar; cesur ama planlı in.",
+    embedPath: "/games/derin-maden/index.html",
+    icon: "Pickaxe",
+    difficulty: "orta",
+    orientation: "landscape",
+    featured: true,
+    published: true,
+    categorySlugs: ["arcade", "zeka"],
+  },
+  {
     slug: "kup-birlestir",
     title: "Küp Birleştir",
     tagline: "Aynı sayılı küpleri buluştur, tahtayı büyüt",
